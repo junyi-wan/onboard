@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meeschaert AI Workspace - Full Integration</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; background-color: #E8EDF9; overflow: hidden; }
+        .glass-sidebar { background: #ffffff; border-right: 1px solid #e2e8f0; }
+        .ai-card { background: linear-gradient(135deg, #6366f1 0%, #4338ca 100%); }
+        .tab-active { background: #4f46e5; color: white; box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3); }
+        .page-transition { transition: all 0.3s ease-in-out; }
+        .input-placeholder { border: 2px dashed #cbd5e1; background: #f8fafc; }
+    </style>
+</head>
+<body class="text-slate-800">
+
+    <div class="flex h-screen">
+        <aside class="w-20 glass-sidebar flex flex-col items-center py-8 space-y-8 z-30">
+            <div class="w-10 h-10 bg-indigo-700 rounded-xl flex items-center justify-center text-white font-bold shadow-lg">M</div>
+            <nav class="flex flex-col space-y-6">
+                <div onclick="switchPage('onboarding')" class="p-3 rounded-xl cursor-pointer text-slate-400 hover:bg-indigo-50 transition-all">
+                    <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                </div>
+                <div id="nav-onboard" class="p-3 rounded-xl cursor-pointer tab-active">
+                    <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                </div>
+                <div class="p-3 rounded-xl text-slate-400 hover:bg-indigo-50 cursor-pointer">
+                    <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                </div>
+            </nav>
+        </aside>
+
+        <main class="flex-1 flex flex-col relative overflow-hidden">
+            <header class="h-20 px-10 flex items-center justify-between bg-white/50 backdrop-blur-md border-b border-indigo-50">
+                <div class="relative w-96">
+                    <input type="text" class="w-full bg-white border border-indigo-100 rounded-full py-2 pl-12 pr-4 text-sm focus:ring-2 focus:ring-indigo-200 outline-none" placeholder="Search client name...">
+                    <svg class="absolute left-4 top-2.5 text-slate-400" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <div class="w-10 h-10 rounded-full bg-indigo-100 border-2 border-white flex items-center justify-center text-indigo-700 font-bold shadow-sm">RM</div>
+                </div>
+            </header>
+
+            <div id="page-onboarding" class="page-transition flex-1 overflow-y-auto px-10 py-8">
+                <div class="max-w-6xl mx-auto">
+                    <div class="mb-8">
+                        <h1 class="text-2xl font-bold text-slate-800">Onboarding</h1>
+                        <p class="text-slate-500 text-sm">Streamline client onboarding and progress tracking</p>
+                    </div>
+
+                    <div class="grid grid-cols-12 gap-8">
+                        <div class="col-span-8 space-y-8">
+                            <section>
+                                <div class="flex items-center justify-between mb-4">
+                                    <h2 class="font-bold text-slate-700 text-sm uppercase tracking-wider">Active Onboarding Sessions</h2>
+                                    <div class="flex bg-slate-200/50 rounded-lg p-1 text-[11px] font-bold">
+                                        <button class="px-3 py-1 bg-white rounded shadow-sm text-indigo-600">ALL (60)</button>
+                                        <button class="px-3 py-1 text-slate-500">NEEDS ATTENTION (7)</button>
+                                    </div>
+                                </div>
+                                <div onclick="switchPage('profile')" class="bg-white rounded-2xl p-5 border border-indigo-50 shadow-sm hover:shadow-md cursor-pointer transition-all flex items-center space-x-4 group">
+                                    <div class="w-12 h-12 rounded-full bg-indigo-50 flex items-center justify-center text-indigo-300 font-bold">DM</div>
+                                    <div class="flex-1">
+                                        <div class="flex justify-between mb-1">
+                                            <span class="font-bold group-hover:text-indigo-600">David Miller</span>
+                                            <span class="text-emerald-500 font-bold text-sm">80%</span>
+                                        </div>
+                                        <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                                            <div class="h-full bg-emerald-400" style="width: 80%"></div>
+                                        </div>
+                                        <div class="flex justify-between mt-2 text-[10px] text-slate-400 font-bold uppercase">
+                                            <span>$9,415,230</span>
+                                            <span>8/10 Completed</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </section>
+
+                            <section>
+                                <h2 class="font-bold text-slate-700 text-sm uppercase tracking-wider mb-4">My Tasks for Today</h2>
+                                <div class="grid grid-cols-2 gap-4">
+                                    <div class="bg-white p-4 rounded-xl border border-indigo-50 flex items-start space-x-3">
+                                        <div class="p-2 bg-blue-50 text-blue-600 rounded-lg"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22 6 12 13 2 6"/></svg></div>
+                                        <div>
+                                            <p class="text-xs font-bold text-slate-400">1:00 PM</p>
+                                            <p class="text-sm font-bold">Review sleep docs</p>
+                                            <p class="text-[11px] text-slate-500 italic">Karen Brown</p>
+                                        </div>
+                                    </div>
+                                    <div class="bg-white p-4 rounded-xl border border-indigo-50 flex items-start space-x-3">
+                                        <div class="p-2 bg-orange-50 text-orange-600 rounded-lg"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+                                        <div>
+                                            <p class="text-xs font-bold text-slate-400">3:00 PM</p>
+                                            <p class="text-sm font-bold">Follow up call</p>
+                                            <p class="text-[11px] text-slate-500 italic">John Smith</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </section>
+                        </div>
+
+                        <div class="col-span-4 space-y-6">
+                            <div class="ai-card text-white rounded-[2rem] p-6 shadow-xl">
+                                <div class="flex items-center space-x-2 mb-6">
+                                    <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2L4.5 20.29l.71.71L12 18l6.79 3 .71-.71L12 2z"/></svg>
+                                    <span class="text-xs font-bold tracking-widest uppercase">AI Assistant</span>
+                                </div>
+                                <div class="space-y-3 text-sm">
+                                    <button class="w-full p-3 bg-white/10 rounded-xl flex justify-between hover:bg-white/20">Compose email <span>→</span></button>
+                                    <button class="w-full p-3 bg-white/10 rounded-xl flex justify-between hover:bg-white/20">Prepare call <span>→</span></button>
+                                </div>
+                            </div>
+
+                            <div class="bg-white rounded-[2rem] p-6 border border-indigo-50 shadow-sm">
+                                <h3 class="font-bold text-xs uppercase text-slate-400 tracking-wider mb-4">LinkedIn Leads</h3>
+                                <div class="space-y-4">
+                                    <div class="flex items-center space-x-3">
+                                        <div class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-[10px] font-bold">RS</div>
+                                        <div><p class="text-xs font-bold">Rachel Scott</p><p class="text-[9px] text-slate-400">Senior Executive</p></div>
+                                    </div>
+                                    <div class="flex items-center space-x-3">
+                                        <div class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-[10px] font-bold">MT</div>
+                                        <div><p class="text-xs font-bold">Michelle Thompson</p><p class="text-[9px] text-slate-400">Entrepreneur</p></div>
+                                    </div>
+                                </div>
+                                <button class="w-full mt-4 py-2 text-[10px] font-bold text-indigo-600 hover:bg-indigo-50 rounded-lg">VIEW ALL</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="page-profile" class="page-transition hidden flex-1 overflow-y-auto px-10 py-8 bg-white">
+                <div class="max-w-5xl mx-auto">
+                    <button onclick="switchPage('onboarding')" class="mb-6 text-indigo-600 font-bold text-sm flex items-center gap-2">
+                        ← Back to Onboarding
+                    </button>
+                    
+                    <div class="flex items-end justify-between mb-8 pb-6 border-b">
+                        <div class="flex items-center space-x-6">
+                            <div class="w-20 h-20 bg-indigo-600 rounded-3xl flex items-center justify-center text-white text-2xl font-bold">DM</div>
+                            <div>
+                                <div class="flex items-center gap-3">
+                                    <h1 class="text-3xl font-bold">David Miller</h1>
+                                    <span class="px-3 py-1 bg-emerald-100 text-emerald-700 rounded-full text-[10px] font-bold italic tracking-wider">AI ANALYZED</span>
+                                </div>
+                                <p class="text-slate-500 font-medium mt-1 uppercase text-xs tracking-tighter">ID: MEES-2024-00891 • Registered 2 days ago</p>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-xs font-bold text-slate-400 uppercase">Total Liquid Assets</p>
+                            <p class="text-2xl font-black text-indigo-700">$9,415,230</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-8">
+                        <div class="col-span-1 space-y-6">
+                            <div class="bg-slate-50 p-5 rounded-2xl border border-slate-100">
+                                <h4 class="text-[10px] font-bold text-slate-400 uppercase mb-4">AI Verified Data</h4>
+                                <div class="space-y-4">
+                                    <div><p class="text-[10px] text-slate-400 italic">Verified ID</p><p class="text-sm font-bold">Passport / SSN ending **89</p></div>
+                                    <div><p class="text-[10px] text-slate-400 italic">Savings/Deposits</p><p class="text-sm font-bold">$1,240,000.00</p></div>
+                                    <div><p class="text-[10px] text-slate-400 italic">Risk Tolerance</p><p class="text-sm font-bold text-orange-500">Moderate - Growth</p></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-span-2 space-y-6">
+                            <div class="bg-white p-6 rounded-2xl border-2 border-dashed border-indigo-100">
+                                <div class="flex justify-between items-center mb-4">
+                                    <h4 class="text-sm font-bold text-indigo-900">Investment Strategy (Manual Input Required)</h4>
+                                    <span class="px-2 py-0.5 bg-indigo-50 text-indigo-600 rounded text-[9px] font-bold">WAITING FOR RM</span>
+                                </div>
+                                <div class="space-y-4">
+                                    <div class="h-12 w-full input-placeholder rounded-xl border-indigo-100 flex items-center px-4 text-slate-300 text-xs italic">
+                                        Enter long-term investment goals...
+                                    </div>
+                                    <div class="h-32 w-full input-placeholder rounded-xl border-indigo-100 flex items-center justify-center text-slate-300 text-xs italic text-center px-10">
+                                        [Blank] <br> Detailed portfolio allocation plan will be generated here after human advisor review.
+                                    </div>
+                                    <button class="bg-indigo-600 text-white w-full py-3 rounded-xl font-bold text-sm shadow-lg shadow-indigo-100 hover:bg-indigo-700">Start Planning Now</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        function switchPage(page) {
+            const ob = document.getElementById('page-onboarding');
+            const pr = document.getElementById('page-profile');
+            const navOnboard = document.getElementById('nav-onboard');
+
+            if(page === 'profile') {
+                ob.classList.add('hidden');
+                pr.classList.remove('hidden');
+                navOnboard.classList.remove('tab-active');
+            } else {
+                pr.classList.add('hidden');
+                ob.classList.remove('hidden');
+                navOnboard.classList.add('tab-active');
+            }
+        }
+    </script>
+</body>
+</html>
